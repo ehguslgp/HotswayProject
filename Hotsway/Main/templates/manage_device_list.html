@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<section class="inq_section layout_padding3">
+    <div class="container  ">
+      <div class="row">
+        <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+          <div class="detail-box">
+            <div class="heading_container">
+              <h2>
+                기기 조회
+              </h2>
+            </div>
+            <div class="scrollable-box"> 
+              {% for device in devices %}
+              <div class="box">
+                <br>
+                <br>
+                  <p> 기기 이름 : {{ device.device_name }}</p>
+                  <p>
+                  작업상태 :
+                  {% if device.weather_mode == '00' %}
+                  미사용
+                  {% elif device.weather_mode == '01' %}
+                  약한 감시
+                  {% elif device.weather_mode == '02' %}
+                  강한 감시
+                  {% elif device.weather_mode == '03' %}
+                  강수 모드
+                  {% elif device.weather_mode == '04' %}
+                  강설 모드
+                  {% elif device.weather_mode == '05' %}
+                  사용자 조작
+                  {% else %}
+                      알 수 없는 모드
+                  {% endif %}
+                </p>
+                <div class="detail-box">
+                  <div class="btn-box">
+                    <a href="{{ redirect_url }}?mac_address={{ device.mac_address }}" class="btn">
+                      {{ types }}
+                    </a>
+                  </div>
+              </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endblock %}

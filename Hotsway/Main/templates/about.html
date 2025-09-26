@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<section class="about_section layout_padding3">
+    <div class="container  ">
+      <div class="row">
+        <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+          <div class="detail-box">
+            <div class="heading_container">
+              <h2>
+                About Hotsway
+              </h2>
+            </div>
+            <div class="box">
+              <p>
+                이곳엔 회사설명과 서비스에 대한 설명을 적어주세요.
+              </p>
+            </div>
+            <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+              <div class="img-box">
+                <img src="{% static '/images/heating.jpeg' %}" alt="" class ="d-block w-100">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}회원 등록 (관리자 전용){% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="main_section">
+    <div id="hotsway_main" class="carousel slide pointer-event" data-ride="carousel" data-interval="10000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12">
+                <div class="detail-box">
+                  <h1>회원 등록</h1>
+                  <p style="color:black;">관리자 전용 회원가입 폼입니다.</p>
+
+                  <div id="msg" style="margin:10px 0;"></div>
+
+                  <form id="signupForm" onsubmit="return submitSignup(event)" style="text-align:left;">
+                    {% csrf_token %}
+                    <div class="form-group">
+                      <label>아이디</label>
+                      <input type="text" name="username" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label>이메일</label>
+                      <input type="email" name="email" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                      <label>회사명</label>
+                      <input type="text" name="company_name" class="form-control" placeholder="예: 중원하이텍">
+                    </div>
+
+                    <div class="form-group">
+                      <label>비밀번호</label>
+                      <input type="password" name="password1" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                      <label>비밀번호 확인</label>
+                      <input type="password" name="password2" class="form-control" required>
+                    </div>
+
+                    <div class="btn-box">
+                      <button type="submit" class="btn" id="btnSubmit">등록</button>
+                    </div>
+                  </form>
+
+                  <div class="btn-box" style="margin-top:10px;">
+                    <a href="/accounts/users/select/" class="btn">← 회원 관리로</a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /carousel-item -->
+      </div><!-- /carousel-inner -->
+    </div><!-- /carousel -->
+  </section>
+</div>
+
+<script>
+async function submitSignup(e){
+  e.preventDefault();
+  const f = document.getElementById('signupForm');
+  const btn = document.getElementById('btnSubmit');
+  const msg = document.getElementById('msg');
+  msg.innerHTML = '';
+  btn.disabled = true;
+
+  const payload = {
+    username: f.username.value.trim(),
+    email: f.email.value.trim(),
+    company_name: f.company_name.value.trim(),
+    password1: f.password1.value,
+    password2: f.password2.value
+  };
+
+  try {
+    const res = await fetch('/api/accounts/signup/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+      credentials: 'same-origin'
+    });
+
+    const data = await res.json().catch(()=>({}));
+    if(res.ok && data.ok){
+      msg.innerHTML = '<p style="color:green;">등록 완료: <strong>'+ data.user.username +'</strong></p>';
+      f.reset();
+    }else{
+      const detail = (data && (data.error || (data.messages||[]).join(', '))) || '알 수 없는 오류';
+      msg.innerHTML = '<p style="color:red;">오류: '+detail+'</p>';
+    }
+  }catch(err){
+    msg.innerHTML = '<p style="color:red;">통신 오류가 발생했습니다.</p>';
+  }finally{
+    btn.disabled = false;
+  }
+  return false;
+}
+</script>
+{% endblock %}

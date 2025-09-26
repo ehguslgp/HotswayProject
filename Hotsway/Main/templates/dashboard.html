@@ -1,0 +1,155 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %}기기 대시보드{% endblock %}
+
+{% block style %}
+<style>
+  /* 배경(그림) 위에 흰 바탕, 그 위에 데이터가 오도록 하는 스택 */
+  .panel-stack{
+    position: relative;       /* 기준 레이어 */
+  }
+  .panel-stack .panel-bg{
+    position: absolute;
+    inset: 0;                 /* 부모(.panel-stack) 전체를 채움 */
+    background: rgba(255,255,255,0.92);  /* 흰색 + 살짝 투명 */
+    border-radius: 12px;      /* 모서리 */
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    z-index: 0;               /* 데이터(panel-body)보다 뒤 */
+  }
+  .panel-stack .panel-body{
+    position: relative;
+    z-index: 1;               /* 흰 바탕(panel-bg) 위 */
+  }
+  /* 폭과 여백은 container로 관리하되, 바깥 여백 약간 추가 */
+  .panel-wrap{
+    max-width: 1200px;
+    width: 95%;
+    margin: 24px auto;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="dash_section layout_padding3">
+    <!-- 배경(그림)은 hero_area/dash_section에서 유지됨 -->
+    <!-- 여기서부터 흰 바탕을 중간 레이어로 끼우는 스택 -->
+    <div class="panel-wrap">
+      <div class="panel-stack">
+        <div class="panel-bg"></div>
+        <div class="panel-body" style="padding: 80px 30px;">
+          <div class="container">
+            <div class="row">
+              <div class="col-xl-9 col-lg-9 col-md-11 col-sm-12 mx-auto">
+                <div class="detail-box">
+
+                  <div class="heading_container">
+                    <h2>기기 조회</h2>
+                  </div>
+
+                  {% if request.user.is_superuser or request.user.is_staff %}
+                    <p style="color:#555; margin-bottom:12px;">관리자 모드 — 모든 사용자 중 선택하여 조회할 수 있습니다.</p>
+                    <form action="" method="get" class="form_container" style="margin-bottom:16px;">
+                      <div class="input-container" style="display:flex; gap:8px; align-items:center;">
+                        <label for="user" class="form-label" style="margin:0;">사용자</label>
+                        <select id="user" name="user" class="form-control" style="max-width:260px;">
+                          {% for u in users_for_select %}
+                            <option value="{{ u.username }}" {% if target_user.username == u.username %}selected{% endif %}>{{ u.username }}</option>
+                          {% endfor %}
+                        </select>
+                        <div class="btn_box" style="display:flex; gap:8px; align-items:flex-end;">
+                          <button type="submit" class="btn">조회</button>
+                        </div>
+                      </div>
+                    </form>
+
+                    {% if devices %}
+                      <div class="table-responsive" style="margin-top:12px;">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>아이디</th>
+                              <th>모델</th>
+                              <th>MAC 주소</th>
+                              <th>상태</th>
+                              <th>상세</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for d in devices %}
+                              <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ d.username }}</td>
+                                <td>
+                                  <a href="{% url 'main:device_detail_user' d.mac_address %}?user={{ target_user.username }}"
+                                     target="_blank" rel="noopener">
+                                    {{ d.device_name }}
+                                  </a>
+                                </td>
+                                <td>{{ d.mac_address }}</td>
+                                <td>{{ d.status|default:"-" }}</td>
+                                <td>
+                                  <a class="btn" href="{% url 'main:device_detail_user' d.mac_address %}?user={{ target_user.username }}"
+                                     target="_blank" rel="noopener">열기</a>
+                                </td>
+                              </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                    {% else %}
+                      <p style="color:#555; margin-top:8px;">(조회 결과가 없습니다)</p>
+                    {% endif %}
+
+                  {% else %}
+                    <p style="color:#555; margin-bottom:12px;">일반 사용자 모드 — 내 기기만 표시됩니다.</p>
+
+                    {% if devices %}
+                      <div class="table-responsive">
+                        <table class="table">
+                          <thead>
+                            <tr>
+                              <th>#</th>
+                              <th>모델</th>
+                              <th>MAC 주소</th>
+                              <th>상태</th>
+                              <th>상세</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {% for d in devices %}
+                              <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                  <a href="{% url 'main:device_detail_user' d.mac_address %}"
+                                     target="_blank" rel="noopener">
+                                    {{ d.device_name }}
+                                  </a>
+                                </td>
+                                <td>{{ d.mac_address }}</td>
+                                <td>{{ d.status|default:"-" }}</td>
+                                <td>
+                                  <a class="btn" href="{% url 'main:device_detail_user' d.mac_address %}"
+                                     target="_blank" rel="noopener">열기</a>
+                                </td>
+                              </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                    {% else %}
+                      <p style="color:#555; margin-top:8px;">(등록된 기기가 없습니다)</p>
+                    {% endif %}
+                  {% endif %}
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /.panel-body -->
+      </div><!-- /.panel-stack -->
+    </div><!-- /.panel-wrap -->
+  </section>
+</div>
+{% endblock %}

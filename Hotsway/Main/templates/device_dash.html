@@ -1,0 +1,130 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="dash_section layout_padding3">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+          <div class="heading_container">
+            <h2>
+              {{ device.device_name }}
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+          <div class="detail-box">
+            <div class="box1">
+              <i class="fas fa-clock fa-2x icon-padding"></i> 
+              <h5>
+                <br>
+                Hotsway와 함께한 시간 {{ days_difference }}일
+              </h5>
+            </div>
+              <div class="box1">
+                <i class="fas fa-snowflake fa-2x"></i> 
+                <br>
+                  작업모드 :
+                  {% if device.weather_mode == '00' %}
+                  미사용
+                  {% elif device.weather_mode == '01' %}
+                  약한 감시
+                  {% elif device.weather_mode == '02' %}
+                  강한 감시
+                  {% elif device.weather_mode == '03' %}
+                  강수 모드
+                  {% elif device.weather_mode == '04' %}
+                  강설 모드
+                  {% elif device.weather_mode == '05' %}
+                  사용자 조작
+                  {% else %}
+                      알 수 없는 모드
+                  {% endif %}
+                <br>
+                작업상태 : {{ device.status }}
+                {% if device.weather_mode != '00' and device.weather_mode != '05' and device.status != 'OFF' %}
+                  <p>
+                    발동조건 : 
+                    {% if device.device_working_reason == '03' %}
+                        강수 모드
+                    {% elif device.device_working_reason == '04' %}
+                      강설 모드
+                    {% elif device.device_working_reason == '05' %}
+                      사용자 조작
+                    {% else %}
+                        알 수 없는 모드
+                    {% endif %}
+                  <br>
+                  <br>
+                  강수형태 :
+                  {% if operation_history.pty == '0' %}
+                  강수없음
+                  {% elif operation_history.pty == '1' %}
+                  비
+                  {% elif operation_history.pty == '2' %}
+                  비/눈
+                  {% elif operation_history.pty == '3' %}
+                  눈
+                  {% elif operation_history.pty == '4' %}
+                  소나기
+                  {% else %}
+                      알 수 없는 모드
+                  {% endif %}
+                  <br>
+                  강수량 : {{ operation_history.pcp }}
+                  <br>
+                  습도 : {{ operation_history.reh }} %
+                  <br>
+                  최저기온 : {{ operation_history.tmn }}°C
+                  <br>
+                  <br>
+                  작업 시작시간 : {{ operation_history.start_date }}:{{ operation_history.start_time }}  
+                  <br>
+                  작업 종료시간 : {{ operation_history.end_date }}:{{ operation_history.end_time }} 
+                  </p>
+                  {% endif %}
+                </div>
+          </div>
+        </div>
+        <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+          <div class="map_container">
+            <div class="map">
+              <div id="googleMap">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  function myMap(lat, lng) {
+    var mapProp = {
+      center: new google.maps.LatLng(lat, lng), // 위도와 경도를 변수로 받음
+      zoom: 18,
+    };
+    var map = new google.maps.Map(document.getElementById("googleMap"), mapProp);
+
+      // 핀 추가
+      var marker = new google.maps.Marker({
+      position: new google.maps.LatLng(lat, lng), // 핀의 위치
+      map: map, // 핀을 추가할 지도 객체
+  });
+
+  }
+
+  // 페이지 로드 시 위도와 경도 값을 Django 템플릿에서 전달받아 호출
+  window.onload = function() {
+    var latitude = {{ device.latitude }};  // device 모델에서 위도 값 가져옴
+    var longitude = {{ device.longitude }};  // device 모델에서 경도 값 가져옴
+    myMap(latitude, longitude);  // 함수 호출 시 위도와 경도 전달
+  };
+</script>
+  {% endblock %}

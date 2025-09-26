@@ -1,0 +1,120 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}기기 수정{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="main_section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-10 col-md-11 col-sm-12">
+          <div class="detail-box">
+            <h1>기기 수정</h1>
+
+            {% if messages %}
+              {% for m in messages %}
+                <div style="padding:6px 8px; border:1px solid #ddd; margin-bottom:8px; background:#fafafa;">{{ m }}</div>
+              {% endfor %}
+            {% endif %}
+
+            {# 1) 관리자: 계정 선택 #}
+            {% if request.user.is_superuser or request.user.is_staff %}
+              <form method="get" class="form-inline" style="display:flex; gap:8px; align-items:flex-end; margin-bottom:12px;">
+                <div class="form-group" style="min-width:260px;">
+                  <label for="username" style="margin-right:8px;">일반 계정</label>
+                  <select name="username" id="username" class="form-control" style="width:100%;">
+                    <option value="">-- 계정 선택 --</option>
+                    {% for u in users %}
+                      <option value="{{ u.username }}" {% if selected_username == u.username %}selected{% endif %}>
+                        {{ u.username }}{% if u.email %} ({{ u.email }}){% endif %}{% if u.company_name %} - {{ u.company_name }}{% endif %}
+                      </option>
+                    {% endfor %}
+                  </select>
+                </div>
+                <a href="#" onclick="this.closest('form').submit(); return false;" class="btn">불러오기</a>
+              </form>
+            {% endif %}
+
+            {# 2) 기기 리스트 (편집 대상 선택) #}
+            {% if selected_username %}
+              <p style="color:#333;">선택한 계정: <strong>{{ selected_username }}</strong></p>
+            {% endif %}
+
+            {% if devices and not device %}
+              <div class="table-responsive" style="margin-top:8px;">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>모델</th>
+                      <th>MAC 주소</th>
+                      <th>상태</th>
+                      <th>편집</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for d in devices %}
+                      <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ d.device_name }}</td>
+                        <td>{{ d.mac_address }}</td>
+                        <td>{{ d.status }}</td>
+                        <td>
+                          <a class="btn" href="?{% if selected_username %}username={{ selected_username }}&{% endif %}mac_address={{ d.mac_address }}">수정</a>
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+
+            {# 3) 편집 폼 #}
+            {% if device %}
+              <hr>
+              <h2 style="margin-top:8px;">편집: {{ device.device_name }} ({{ device.mac_address }})</h2>
+              <form method="post" style="margin-top:8px;">
+                {% csrf_token %}
+                <input type="hidden" name="username" value="{{ selected_username|default:request.user.username }}">
+                <input type="hidden" name="mac_original" value="{{ device.mac_address }}">
+
+                <div class="form-group">
+                  <label>모델(기기 이름)</label>
+                  <input type="text" name="device_name" class="form-control" value="{{ form.device_name|default:device.device_name }}">
+                  {% if errors.device_name %}<small style="color:red;">{{ errors.device_name }}</small>{% endif %}
+                </div>
+
+                <div class="form-group">
+                  <label>MAC 주소</label>
+                  <input type="text" name="mac_address" class="form-control" placeholder="AA:BB:CC:DD:EE:FF" value="{{ form.mac_address|default:device.mac_address }}">
+                  {% if errors.mac_address %}<small style="color:red;">{{ errors.mac_address }}</small>{% endif %}
+                </div>
+
+                <div class="form-group">
+                  <label>상태</label>
+		  <div class="form-control" style="background:#f8f9fa;">
+		  {% with cur_status=form.status|default:device.status %}
+		  {{ cur_status }}
+	      	  {% endwith %}
+                  {% if errors.status %}<small style="color:red;">{{ errors.status }}</small>{% endif %}
+                </div>
+
+                <div class="btn-box" style="margin-top:12px; display:flex; gap:8px;">
+                  <button type="submit" class="btn">저장</button>
+                  <a class="btn" href="?{% if selected_username %}username={{ selected_username }}{% endif %}">취소</a>
+                </div>
+              </form>
+            {% endif %}
+
+            <div class="btn-box" style="margin-top:12px;">
+              <a href="/main/manage_device_main/" class="btn">← 기기 관리 홈</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

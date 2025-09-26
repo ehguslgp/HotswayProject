@@ -1,0 +1,93 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="dash_section layout_padding3">
+    <div class="container  ">
+      <div class="row">
+        <div class="col-xl-9 col-lg-9 col-md-11 col-sm-12 mx-auto">
+          <div class="detail-box">
+            <div class="heading_container">
+              <h2>
+                {{device_name}} 작업 조회
+              </h2>
+            </div>
+            <div>
+              <div class = "box">
+                <div class="form_container">
+                  <form action="{% url 'main:device_dash_detail' %}" method="post">
+                      {% csrf_token %}
+                      <div class="input-container">
+                        <input id="date" name="date" class="form-control form-control-sm" type="date" value="{{ date }}">
+                      </div>
+                      <div>
+                        <div class="btn_box">
+                          <button type="submit">
+                            조회
+                          </button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                      <table id="device_table" class="device_table">
+                        <thead>
+                          <tr>
+                            <th>작업 시작시간</th>
+                            <th>작업 종료시간</th>
+                            <th>작업모드</th>
+                            <th>강수형태</th>
+                            <th>기온</th>
+                            <th>습도</th>
+                            <th>강수량</th>
+                            <th>지표면온도</th>
+                            <th>작업처리시간</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                          {% for operation_history in operation_historys %}
+                          <tr>
+                            <td>{{ operation_history.start_time }}</td>
+                            <td>{{ operation_history.end_time }}</td>
+                            <td> 
+                              {% if operation_history.weather_mode == '00' %}
+                              미사용
+                              {% elif operation_history.weather_mode == '01' %}
+                              약한 감시
+                              {% elif operation_history.weather_mode == '02' %}
+                              강한 감시
+                              {% elif operation_history.weather_mode == '03' %}
+                              강수 모드
+                              {% elif operation_history.weather_mode == '04' %}
+                              강설 모드
+                              {% elif operation_history.weather_mode == '05' %}
+                              사용자 조작
+                              {% else %}
+                                  알 수 없는 모드
+                              {% endif %}
+                            </td>
+                            <td>{{ operation_history.pty }}</td>
+                            <td>{{ operation_history.TMP }}</td>
+                            <td>{{ operation_history.reh }}</td>
+                            <td>{{ operation_history.pcp }}</td>
+                            <td>{{ operation_history.ground_temp }}</td>
+                            <td>{{ operation_history.processed_at }}</td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                    <input id="mac_address" type="hidden" name="mac_address" value="{{mac_address}}">
+                    <input id="device_name" type="hidden" name="device_name" value="{{ device_name}}">
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+  {% endblock %}

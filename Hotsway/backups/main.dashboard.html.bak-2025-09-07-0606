@@ -1,0 +1,70 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %}기기 대시보드{% endblock %}
+{% block content %}
+<div class="hero_area">
+  <section class="dash_section layout_padding3">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-9 col-lg-9 col-md-11 col-sm-12 mx-auto">
+          <div class="detail-box">
+
+            <div class="heading_container">
+              <h2>기기 대시보드</h2>
+            </div>
+
+            {% if is_admin %}
+              <p style="color:#555; margin-bottom:12px;">관리자 모드 — 모든 사용자 중 선택하여 조회할 수 있습니다.</p>
+              <form action="" method="get" class="form_container" style="margin-bottom:16px;">
+                <div class="input-container" style="display:flex; gap:8px; align-items:center;">
+                  <label for="user" class="form-label" style="margin:0;">사용자</label>
+                  <select id="user" name="user" class="form-control" style="max-width:260px;">
+                    {% for u in users_for_select %}
+                      <option value="{{ u.username }}" {% if target_user.username == u.username %}selected{% endif %}>{{ u.username }}</option>
+                    {% endfor %}
+                  </select>
+                  <div class="btn_box"><button type="submit" class="btn">조회</button></div>
+                </div>
+              </form>
+            {% else %}
+              <p style="color:#555; margin-bottom:12px;">일반 사용자 모드 — 내 기기만 표시됩니다.</p>
+            {% endif %}
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width:80px;">ID</th>
+                    <th>이름/모델</th>
+                    <th>시리얼/식별자</th>
+                    <th style="width:160px;">상태</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% if devices and devices|length > 0 %}
+                    {% for d in devices %}
+                      <tr>
+                        <td>{{ d.id }}</td>
+                        <td>{{ d.name|default:d.model|default:"-" }}</td>
+                        <td>{{ d.serial|default:d.identifier|default:"-" }}</td>
+                        <td>{{ d.status|default:"-" }}</td>
+                      </tr>
+                    {% endfor %}
+                  {% else %}
+                    <tr><td colspan="4" style="text-align:center; color:#777;">표시할 기기가 없습니다.</td></tr>
+                  {% endif %}
+                </tbody>
+              </table>
+            </div>
+
+            <p style="margin-top:8px;color:#888;font-size:12px">
+              debug: user={{ request.user.username }} super={{ request.user.is_superuser }} staff={{ request.user.is_staff }} is_admin={{ is_admin }}
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="register_section layout_padding3">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-xl-9 col-lg-9 col-md-11 col-sm-12 mx-auto">
+          <div class="heading_container">
+            <h2>
+              기기 수정
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-9 col-lg-9 col-md-11 col-sm-12 mx-auto">
+        <div class="box">
+          <div class="form_container">
+            <form action="{% url 'main:manage_device_modify' %}" method="post" onsubmit="return validateForm()">
+              {% csrf_token %}
+              <div class="input-container">
+                <label for="mac_address">MAC주소</label>
+                <input id="mac_address" name="mac_address" type="text" placeholder="" required="" readonly value="{{ device.mac_address }}">
+              </div>
+              <div class="input-container">
+                <label for="device_name">기기 이름</label>
+                <input id="device_name" name="device_name" type="text" placeholder="" required="" value="{{ device.device_name }}">
+              </div>
+              <div class="input-container">
+                <label for="weather_mode">감시 상태</label>
+                <select id="weather_mode" name="weather_mode">
+                  <option value=""  disabled selected>--감시 모드--</option>
+                  <option value="00" data-device="미사용" {% if device.weather_mode == "00" %}selected{% endif %}>미사용</option>
+                  <option value="01" data-device="약한감시" {% if device.weather_mode == "01" %}selected{% endif %}>약한감시</option>
+                  <option value="02" data-device="강한감시" {% if device.weather_mode == "02" %}selected{% endif %}>강한감시</option>
+                  <option value="05" data-device="사용자조작" {% if device.weather_mode == "05" %}selected{% endif %}>사용자조작</option>
+                </select>
+              </div>
+              <div>
+                <div class="btn_box">
+                  <button type="submit">
+                    수정
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // 위도 경도 소수점 제어
+  function limitDecimalPlaces(event, decimalPlaces) {
+    const input = event.target;
+    const value = input.value;
+    // 숫자 여부 체크 및 정규 표현식으로 확인
+    const isValidNumber = /^-?\d+(\.\d{0,6})?$/.test(value);
+    
+    if (!isValidNumber) {
+      input.value = ''; // 유효하지 않은 경우 입력값 비우기
+      return; // 함수 종료
+    }
+
+    if (value.includes('.')) {
+      const [integerPart, decimalPart] = value.split('.');
+      if (decimalPart.length > decimalPlaces) {
+        input.value = integerPart + '.' + decimalPart.substring(0, decimalPlaces);
+      }
+    }
+  }
+
+  function validateForm() {
+        const weatherMode = document.getElementById('weather_mode').value;
+        
+        if (weatherMode === "") {
+            alert("감시모드를 선택해주세요.");
+            return false;  // 폼 제출 중단
+        }
+        return true;  // 폼 제출 허용
+    }
+</script>
+
+{% endblock %}

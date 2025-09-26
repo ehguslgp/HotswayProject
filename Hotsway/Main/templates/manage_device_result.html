@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="register_section layout_padding-top ">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+          <div class="heading_container">
+            <h2>
+              작업 결과
+            </h2>
+          </div>
+        </div>
+      </div>
+        <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12 mx-auto">
+          <div class = "box">
+          <div class="form_container">
+            <!-- 오류 메시지 출력 -->
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+            <div>
+              <input id="mac_address" name="mac_address" type="text" placeholder="MAC주소" required="" readonly value="{{ device.mac_address }}">
+            </div>
+            <div>
+              <input id="device_name" name="device_name" type="text" placeholder="기기별칭" required="" readonly value="{{ device.device_name }}">
+            </div>
+            <div class="btn-box">
+              <a href="javascript:history.back()" class="btn">
+              이전화면
+              </a>
+            </div>
+            {% endif %}
+            <!-- 성공 메시지 출력 -->
+            {% if message %}
+            <div class="alert alert-success" role="alert">
+                {{ message }}
+            </div>
+            <div>
+              <input id="mac_address" name="mac_address" type="text" placeholder="MAC주소" required="" readonly value="{{ device.mac_address }}">
+            </div>
+            <div>
+              <input id="device_name" name="device_name" type="text" placeholder="기기별칭" required="" readonly value="{{ device.device_name }}">
+            </div>
+            <div class="btn-box">
+              <a href="{% url 'main:manage_device_list' %}" class="btn">
+              기기목록
+              </a>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+
+# Virtual env
+venv/
+.venv/
+env/
+.env/
+myenv/
+pip-wheel-metadata/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+*.log
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+*.env
+.env.*

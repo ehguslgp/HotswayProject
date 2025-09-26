@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %}기기 상세{% endblock %}
+{% block content %}
+<div class="hero_area">
+  <section class="main_section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-10 col-md-11 col-sm-12">
+          <div class="detail-box">
+            <h1>기기 상세</h1>
+            <p style="color:#555;">사용자: <strong>{{ target_user.username }}</strong></p>
+
+            <div class="table-responsive" style="margin-top:12px;">
+              <table class="table">
+                <tbody>
+                  <tr><th>모델(기기 이름)</th><td>{{ device.device_name|default:"-" }}</td></tr>
+                  <tr><th>MAC 주소</th><td>{{ device.mac_address|default:"-" }}</td></tr>
+                  <tr><th>상태</th><td>{{ status|default:"-" }}</td></tr>
+                  <tr><th>지면 온도</th><td>{{ ground_temp|default:"-" }}</td></tr>
+                  <tr><th>대기 온도</th><td>{{ air_temp|default:"-" }}</td></tr>
+                  <tr><th>이슬점 온도</th><td>{{ dew_point|default:"-" }}</td></tr>
+                  <tr><th>마지막 점검시각</th><td>{{ last_checked|default:"-" }}</td></tr>
+                  <tr><th>위도/경도</th>
+                    <td>{% if latitude and longitude %}{{ latitude }}, {{ longitude }}{% else %}-{% endif %}</td>
+                  </tr>
+                  <tr><th>격자 좌표(nx, ny)</th>
+                    <td>{% if nx != None and ny != None %}{{ nx }}, {{ ny }}{% else %}-{% endif %}</td>
+                  </tr>
+                  <tr><th>모드</th><td>{{ weather_mode|default:"-" }}</td></tr>
+                  <tr><th>동작 시작</th><td>{% if start_date or start_time %}{{ start_date|default:"" }} {{ start_time|default:"" }}{% else %}-{% endif %}</td></tr>
+                  <tr><th>동작 종료</th><td>{% if end_date or end_time %}{{ end_date|default:"" }} {{ end_time|default:"" }}{% else %}-{% endif %}</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="btn-box" style="margin-top:12px;">
+              <a class="btn" href="/main/dashboard/">← 대시보드로</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

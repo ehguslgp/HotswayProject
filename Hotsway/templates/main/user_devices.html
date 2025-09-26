@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}내 기기{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="main_section">
+    <div id="hotsway_main" class="carousel slide pointer-event" data-ride="carousel" data-interval="10000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="container">
+            <!-- 중앙 배치 -->
+            <div class="row justify-content-center">
+              <div class="col-xl-7 col-lg-7 col-md-9 col-sm-12">
+                <div class="detail-box text-center">
+                  <h1>내 기기</h1>
+
+                  {% if devices %}
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>MAC 주소</th>
+                            <th>기기 이름</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for d in devices %}
+                            <tr>
+                              <td>{{ d.mac_address }}</td>
+                              <td>{{ d.device_name }}</td>
+                            </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  {% else %}
+                    <p style="color: black;">등록된 기기가 없습니다.</p>
+                  {% endif %}
+
+                  <div class="btn-box">
+                    <a href="/accounts/logout/" class="btn">로그아웃</a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /carousel-item -->
+      </div><!-- /carousel-inner -->
+    </div><!-- /carousel -->
+  </section>
+</div>
+{% endblock %}

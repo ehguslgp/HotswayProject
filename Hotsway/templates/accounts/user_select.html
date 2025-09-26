@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}회원 선택{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="main_section">
+    <div id="hotsway_main" class="carousel slide pointer-event" data-ride="carousel" data-interval="10000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-xl-10 col-lg-10 col-md-11 col-sm-12">
+                <div class="detail-box">
+                  <h1>회원 선택</h1>
+
+                  {% if messages %}
+                    {% for m in messages %}
+                      <p style="color:black;">{{ m }}</p>
+                    {% endfor %}
+                  {% endif %}
+
+                  {% if users %}
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th>아이디</th>
+                            <th>이메일</th>
+                            <th>회사명</th>
+                            <th style="width:220px; text-align:center;">작업</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for u in users %}
+                            <tr>
+                              <td>{{ u.username }}</td>
+                              <td>{{ u.email }}</td>
+                              <td>{{ u.company_name }}</td>
+                              <td style="text-align:center;">
+                                <!-- 수정: 링크로 이동 -->
+                                <a href="{% url 'accounts:user-edit' u.username %}" class="btn">수정</a>
+
+                                <!-- 삭제: 독립 POST 폼 (action, username 반드시 전송) -->
+                                <form method="post" action="{% url 'accounts:user-select' %}" style="display:inline;" onsubmit="return confirm('정말로 삭제하시겠습니까? 관련 기기들도 함께 삭제됩니다.');">
+                                  {% csrf_token %}
+                                  <input type="hidden" name="username" value="{{ u.username }}">
+                                  <button type="submit" name="action" value="delete" class="btn" style="background:#c0392b;color:#fff;">
+                                    삭제
+                                  </button>
+                                </form>
+                              </td>
+                            </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  {% else %}
+                    <p style="color:black;">표시할 사용자가 없습니다.</p>
+                  {% endif %}
+
+                  <div class="btn-box" style="margin-top:10px;">
+                    <a href="/" class="btn">← 메인화면으로 나가기 </a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div><!-- /carousel-item -->
+      </div><!-- /carousel-inner -->
+    </div><!-- /carousel -->
+  </section>
+</div>
+{% endblock %}

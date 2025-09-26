@@ -1,0 +1,185 @@
+[2024-12-02 09:41:27 +0000] [34289] [INFO] Starting gunicorn 22.0.0
+[2024-12-02 09:41:27 +0000] [34289] [INFO] Listening at: http://0.0.0.0:8000 (34289)
+[2024-12-02 09:41:27 +0000] [34289] [INFO] Using worker: sync
+[2024-12-02 09:41:27 +0000] [34291] [INFO] Booting worker with pid: 34291
+[2024-12-02 09:41:27 +0000] [34292] [INFO] Booting worker with pid: 34292
+[2024-12-02 09:41:27 +0000] [34293] [INFO] Booting worker with pid: 34293
+DEBUG Exception while resolving variable 'id_for_label' in template 'admin/djcelery/change_periodictask_form.html'.
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 875, in _resolve_lookup
+    current = current[bit]
+              ~~~~~~~^^^^^
+KeyError: 'id_for_label'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 885, in _resolve_lookup
+    current = getattr(current, bit)
+              ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'id_for_label'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 891, in _resolve_lookup
+    current = current[int(bit)]
+                      ^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'id_for_label'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 898, in _resolve_lookup
+    raise VariableDoesNotExist(
+django.template.base.VariableDoesNotExist: Failed lookup for key [id_for_label] in {'name': 'last_run_at', 'label': 'Last Run Datetime', 'help_text': 'Datetime that the schedule last triggered the task to run. Reset to None if enabled is set to False.', 'field': 'last_run_at', 'is_hidden': False}
+ERROR Invalid HTTP_HOST header: '3.34.95.237'. You may need to add '3.34.95.237' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/utils/deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/middleware/common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/http/request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '3.34.95.237'. You may need to add '3.34.95.237' to ALLOWED_HOSTS.
+WARNING Bad Request: /.env
+ERROR Invalid HTTP_HOST header: '3.34.95.237'. You may need to add '3.34.95.237' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/utils/deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/middleware/common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/http/request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '3.34.95.237'. You may need to add '3.34.95.237' to ALLOWED_HOSTS.
+WARNING Bad Request: /
+ERROR Internal Server Error: /main/device_dash_detail/
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/Hotsway/Main/views.py", line 180, in device_dash_detail
+    device = Device.objects.get(mac_address=mac_address, username=request.user.username)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/db/models/query.py", line 649, in get
+    raise self.model.DoesNotExist(
+Accounts.models.Device.DoesNotExist: Device matching query does not exist.
+DEBUG control_device 진입
+DEBUG device : E8:31:CD:77:44:20
+DEBUG MQTT 클라이언트 연결 시도
+DEBUG control_topic : devices/E8:31:CD:77:44:20/control
+DEBUG MQTT 메시지 발행 전
+DEBUG MQTT 메시지 발행 후
+INFO Device E8:31:CD:77:44:20 업데이트 완료
+INFO 요청 성공
+DEBUG Exception while resolving variable 'error' in template 'manage_device_result.html'.
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 875, in _resolve_lookup
+    current = current[bit]
+              ~~~~~~~^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/context.py", line 83, in __getitem__
+    raise KeyError(key)
+KeyError: 'error'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 881, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(
+                                            ^^^^^^^^
+AttributeError: type object 'RequestContext' has no attribute 'error'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 891, in _resolve_lookup
+    current = current[int(bit)]
+                      ^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'error'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/template/base.py", line 898, in _resolve_lookup
+    raise VariableDoesNotExist(
+django.template.base.VariableDoesNotExist: Failed lookup for key [error] in [{'True': True, 'False': False, 'None': None}, {'csrf_token': <SimpleLazyObject: 'uvX2kX1sBW1OfsvuooeMitnNcJqxZlzyZdYOHNSBWpIaY0aQMlXDGCGV7MCEGHkv'>, 'request': <WSGIRequest: POST '/main/manage_device_modify/'>, 'user': <SimpleLazyObject: <CustomUser: admin>>, 'perms': PermWrapper(<SimpleLazyObject: <CustomUser: admin>>), 'messages': <FallbackStorage: request=<WSGIRequest: POST '/main/manage_device_modify/'>>, 'DEFAULT_MESSAGE_LEVELS': {'DEBUG': 10, 'INFO': 20, 'SUCCESS': 25, 'WARNING': 30, 'ERROR': 40}}, {}, {'message': 'Device 수정 완료', 'user': <SimpleLazyObject: <CustomUser: admin>>, 'device': <Device: E8:31:CD:77:44:20>}, {'block': <Block Node: content. Contents: [<TextNode: '\n<div class="hero_area">\n'>, <IfNode>, <TextNode: '\n            <!-- 성공 메시지 '>, <IfNode>, <TextNode: '\n          </div>\n       '>]>}]
+ERROR Internal Server Error: /main/manage_device_modify/
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/Hotsway/Main/views.py", line 328, in manage_device_modify
+    device = Device.objects.get(mac_address=mac_address, username=request.user.username)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/db/models/query.py", line 649, in get
+    raise self.model.DoesNotExist(
+Accounts.models.Device.DoesNotExist: Device matching query does not exist.
+ERROR Internal Server Error: /main/device_dash_detail/
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/Hotsway/Main/views.py", line 180, in device_dash_detail
+    device = Device.objects.get(mac_address=mac_address, username=request.user.username)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/db/models/query.py", line 649, in get
+    raise self.model.DoesNotExist(
+Accounts.models.Device.DoesNotExist: Device matching query does not exist.
+ERROR Invalid HTTP_HOST header: '3.34.95.237'. You may need to add '3.34.95.237' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/utils/deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/middleware/common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/HotswayProject/myenv/lib/python3.12/site-packages/django/http/request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '3.34.95.237'. You may need to add '3.34.95.237' to ALLOWED_HOSTS.
+WARNING Bad Request: /.env
+[2024-12-02 18:53:02 +0900] [34291] [INFO] Worker exiting (pid: 34291)
+<QuerySet []>
+<QuerySet [<OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1200>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, '...(remaining elements truncated)...']>
+<QuerySet []>
+<QuerySet [<OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1200>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, '...(remaining elements truncated)...']>
+[2024-12-02 18:53:02 +0900] [34292] [INFO] Worker exiting (pid: 34292)
+<QuerySet []>
+<QuerySet [<OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1200>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, '...(remaining elements truncated)...']>
+<QuerySet []>
+[2024-12-02 09:53:02 +0000] [34289] [INFO] Handling signal: term
+[2024-12-02 18:53:02 +0900] [34293] [INFO] Worker exiting (pid: 34293)
+<QuerySet []>
+<QuerySet [<OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1200>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1300>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1400>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1500>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1600>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1700>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1800>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, <OperationHistory: D8:BC:38:FD:56:C8 - 20241202 1900>, '...(remaining elements truncated)...']>
+[2024-12-02 09:53:02 +0000] [34289] [ERROR] Worker (pid:34292) was sent SIGTERM!
+[2024-12-02 09:53:03 +0000] [34289] [INFO] Shutting down: Master

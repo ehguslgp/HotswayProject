@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<div class="hero_area">
+  <section class="register_section layout_padding3">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-xl-9 col-lg-9 col-md-11 col-sm-12 mx-auto">
+          <div class="heading_container">
+            <h2>
+              기기 삭제
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-9 col-lg-9 col-md-11 col-sm-12 mx-auto">
+          <div class = "box">
+          <div class="form_container">
+            <form action="{% url 'main:manage_device_delete' %}" method="post">
+              {% csrf_token %}
+              <div class="input-container">
+                <label for="mac_address">MAC주소</label>
+                <input id="mac_address" name="mac_address" type="text" placeholder="" required="" readonly value="{{ device.mac_address }}">
+              </div>
+              <div class="input-container">
+                <label for="device_name">기기 이름</label>
+                <input id="device_name" name="device_name" type="text" placeholder="" required="" readonly value="{{ device.device_name }}">
+              </div>
+              <div class="input-container">
+                <label for="weather_mode">감시 상태</label>
+                <select id="weather_mode" name="weather_mode" disabled>
+                  <option value="0">--감시 모드--</option>
+                  <option value="00" data-device="미사용" {% if device.weather_mode == "00" %}selected{% endif %} >미사용</option>
+                  <option value="01" data-device="약한감시" {% if device.weather_mode == "01" %}selected{% endif %}>약한감시</option>
+                  <option value="02" data-device="강한감시" {% if device.weather_mode == "02" %}selected{% endif %}>강한감시</option>
+                  <option value="05" data-device="사용자조작" {% if device.weather_mode == "05" %}selected{% endif %}>사용자조작</option>
+                </select>
+              </div>
+              <div class="input-container">
+                <label for="longitude">경도</label>
+                <input id="longitude" name="longitude" type="text" placeholder="" required=""  readonly value="{{ device.longitude }}">
+              </div>
+              <div class="input-container">
+                <label for="latitude">위도</label>
+                <input id="latitude" name="latitude" type="text" placeholder="위도" required="" readonly value="{{ device.latitude }}">
+              </div>
+              <div>
+                <div class="btn_box">
+                  <button type="submit">
+                    삭제
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+  </section>
+</div>
+{% endblock %}
